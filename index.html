@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đề Cương Ôn Tập Vật Lí 12 - Chất Khí & Nhiệt Học</title>
+    <!-- Thư viện MathJax để hiển thị công thức Vật lí đẹp mắt -->
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-light: #dbeafe;
+            --secondary: #0f172a;
+            --accent: #059669;
+            --accent-bg: #ecfdf5;
+            --danger: #dc2626;
+            --danger-bg: #fef2f2;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            padding-bottom: 60px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: white;
+            padding: 32px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .toolbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background-color: white;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-light);
+        }
+
+        .container {
+            max-width: 920px;
+            margin: 24px auto;
+            padding: 0 16px;
+        }
+
+        .section-title {
+            background-color: var(--secondary);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin: 32px 0 16px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .section-desc {
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: #cbd5e1;
+        }
+
+        .question-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+
+        .q-header {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        .q-text {
+            margin-bottom: 14px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .option-item {
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .option-item:hover {
+            background-color: #f1f5f9;
+        }
+
+        .option-item.selected-correct {
+            background-color: var(--accent-bg);
+            border-color: var(--accent);
+            color: #065f46;
+            font-weight: 600;
+        }
+
+        .option-item.selected-wrong {
+            background-color: var(--danger-bg);
+            border-color: var(--danger);
+            color: #991b1b;
+        }
+
+        /* Đồ thị SVG */
+        .graphs-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 12px;
+            margin: 16px 0;
+            text-align: center;
+        }
+
+        .graph-box {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 6px;
+            background: #ffffff;
+        }
+
+        .graph-box svg {
+            width: 100%;
+            max-width: 170px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .graph-label {
+            font-weight: 700;
+            margin-top: 6px;
+            font-size: 0.95rem;
+            color: var(--secondary);
+        }
+
+        .single-graph {
+            margin: 16px auto;
+            max-width: 280px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            background: #fff;
+            text-align: center;
+        }
+
+        /* Đúng / Sai */
+        .tf-list {
+            list-style: none;
+            margin: 12px 0;
+        }
+
+        .tf-item {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .tf-item:last-child {
+            border-bottom: none;
+        }
+
+        .tf-controls {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .tf-btn {
+            padding: 4px 12px;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .tf-btn.active-true {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .tf-btn.active-false {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+
+        /* Trả lời ngắn */
+        .short-input-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 12px 0;
+        }
+
+        .short-input {
+            padding: 8px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+            width: 160px;
+        }
+
+        /* Khung lời giải */
+        .toggle-sol-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            padding: 4px 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .toggle-sol-btn:hover {
+            text-decoration: underline;
+        }
+
+        .solution-box {
+            display: none;
+            margin-top: 12px;
+            padding: 14px 16px;
+            background-color: #f0fdf4;
+            border-left: 4px solid var(--accent);
+            border-radius: 0 6px 6px 0;
+            font-size: 0.95rem;
+        }
+
+        .solution-box.visible {
+            display: block;
+        }
+
+        .ans-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+        }
+
+        @media (max-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+            .graphs-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>ĐỀ CƯƠNG ÔN TẬP VẬT LÍ 12</h1>
+    <p>Chuyên đề: Chất khí & Nhiệt học • Cấu trúc đề thi mới (TN Nhiều lựa chọn – Đúng/Sai – Trả lời ngắn)</p>
+</header>
+
+<div class="toolbar">
+    <button class="btn" onclick="toggleAllSolutions(true)">Hiện tất cả đáp án & lời giải</button>
+    <button class="btn btn-outline" onclick="toggleAllSolutions(false)">Ẩn tất cả lời giải</button>
+    <button class="btn btn-outline" onclick="resetQuiz()">Làm lại từ đầu</button>
+</div>
+
+<div class="container">
+
+    <!-- ==================== PHẦN I ==================== -->
+    <div class="section-title">
+        <span>PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn</span>
+        <span class="section-desc">18 câu • Chọn 1 đáp án đúng</span>
+    </div>
+
+    <!-- Câu 1 -->
+    <div class="question-card" data-answer="B">
+        <div class="q-header">Câu 1.</div>
+        <div class="q-text">Trong thang nhiệt độ Celsius, nhiệt độ của nước đang sôi ở áp suất tiêu chuẩn là bao nhiêu?</div>
+        <div class="options-grid">
+            <div class="option-item" onclick="checkMCQ(this, 'A')"><strong>A.</strong> $273\text{ K}$</div>
+            <div class="option-item" onclick="checkMCQ(this, 'B')"><strong>B.</strong> $100^\circ\text{C}$</div>
+            <div class="option-item" onclick="checkMCQ(this, 'C')"><strong>C.</strong> $0\text{ K}$</div>
+            <div class="option-item" onclick="checkMCQ(this, 'D')"><strong>D.</strong> $0^\circ\text{C}$</div>
+        </div>
+        <button class="toggle-sol-btn" onclick="toggleSolution(this)">Xem lời giải ▼</button>
+        <div class="solution-box">
+            <span class="ans-badge">Đáp án: B</span>
+            <p>Trong thang Celsius, mốc $0^\circ\text{C}$ là nhiệt độ nước đá đang tan và $100^\circ\text{C}$ là nhiệt độ nước đang sôi ở áp suất tiêu chuẩn.</p>
+        </div>
+    </div>
+
+    <!-- Câu 2 -->
+    <div class="question-card" data-answer="C">
+        <div class="q-header">Câu 2.</div>
+        <div class="q-text">Nhiệt dung riêng của một chất cho ta biết</div>
+        <div class="options-grid">
+            <div class="option-item" onclick="checkMCQ(this, 'A')"><strong>A.</strong> nhiệt lượng cần cung cấp để chất đó nóng lên.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'B')"><strong>B.</strong> nhiệt lượng cần cung cấp để chất đó nóng lên thêm $1^\circ\text{C}$.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'C')"><strong>C.</strong> nhiệt lượng cần cung cấp để $1\text{ kg}$ chất đó nóng lên thêm $1^\circ\text{C}$.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'D')"><strong>D.</strong> nhiệt lượng cần cung cấp để $1\text{ g}$ chất đó nóng lên thêm $1^\circ\text{C}$.</div>
+        </div>
+        <button class="toggle-sol-btn" onclick="toggleSolution(this)">Xem lời giải ▼</button>
+        <div class="solution-box">
+            <span class="ans-badge">Đáp án: C</span>
+            <p>Nhiệt dung riêng $c$ của một chất có giá trị bằng nhiệt lượng cần truyền cho $1\text{ kg}$ chất đó để làm cho nhiệt độ của nó tăng thêm $1^\circ\text{C}$ (hoặc $1\text{ K}$).</p>
+        </div>
+    </div>
+
+    <!-- Câu 3 -->
+    <div class="question-card" data-answer="C">
+        <div class="q-header">Câu 3.</div>
+        <div class="q-text">Nhiệt dung riêng của một chất có đơn vị đo là</div>
+        <div class="options-grid">
+            <div class="option-item" onclick="checkMCQ(this, 'A')"><strong>A.</strong> Jun ($\text{J}$).</div>
+            <div class="option-item" onclick="checkMCQ(this, 'B')"><strong>B.</strong> Jun trên kilôgam ($\text{J/kg}$).</div>
+            <div class="option-item" onclick="checkMCQ(this, 'C')"><strong>C.</strong> Jun trên kilôgam độ ($\text{J/kg.K}$).</div>
+            <div class="option-item" onclick="checkMCQ(this, 'D')"><strong>D.</strong> Jun trên độ ($\text{J/K}$).</div>
+        </div>
+        <button class="toggle-sol-btn" onclick="toggleSolution(this)">Xem lời giải ▼</button>
+        <div class="solution-box">
+            <span class="ans-badge">Đáp án: C</span>
+            <p>Từ công thức $Q = m \cdot c \cdot \Delta T \Rightarrow c = \dfrac{Q}{m \cdot \Delta T}$, đơn vị đo là $\text{J/kg.K}$.</p>
+        </div>
+    </div>
+
+    <!-- Câu 4 -->
+    <div class="question-card" data-answer="A">
+        <div class="q-header">Câu 4.</div>
+        <div class="q-text">Nhiệt lượng cần cung cấp cho một lượng chất lỏng hóa hơi hoàn toàn ở nhiệt độ không đổi</div>
+        <div class="options-grid">
+            <div class="option-item" onclick="checkMCQ(this, 'A')"><strong>A.</strong> phụ thuộc vào khối lượng và bản chất của chất lỏng.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'B')"><strong>B.</strong> chỉ phụ thuộc vào khối lượng của chất lỏng.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'C')"><strong>C.</strong> chỉ phụ thuộc vào bản chất của chất lỏng.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'D')"><strong>D.</strong> phụ thuộc vào khối lượng và thể tích của chất lỏng.</div>
+        </div>
+        <button class="toggle-sol-btn" onclick="toggleSolution(this)">Xem lời giải ▼</button>
+        <div class="solution-box">
+            <span class="ans-badge">Đáp án: A</span>
+            <p>Công thức nhiệt hóa hơi $Q = L \cdot m$, do đó phụ thuộc vào khối lượng $m$ và nhiệt hóa hơi riêng $L$ (bản chất của chất lỏng).</p>
+        </div>
+    </div>
+
+    <!-- Câu 5 -->
+    <div class="question-card" data-answer="C">
+        <div class="q-header">Câu 5.</div>
+        <div class="q-text">Chọn phương án đúng khi nói về các tính chất cơ bản của chất khí.</div>
+        <div class="options-grid">
+            <div class="option-item" onclick="checkMCQ(this, 'A')"><strong>A.</strong> Bành trướng là chiếm một phần thể tích của bình chứa.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'B')"><strong>B.</strong> Khi áp suất tác dụng lên một lượng khí tăng thì thể tích của khí tăng đáng kể.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'C')"><strong>C.</strong> Chất khí có tính dễ nén.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'D')"><strong>D.</strong> Chất khí có khối lượng riêng lớn so với chất rắn và chất lỏng.</div>
+        </div>
+        <button class="toggle-sol-btn" onclick="toggleSolution(this)">Xem lời giải ▼</button>
+        <div class="solution-box">
+            <span class="ans-badge">Đáp án: C</span>
+            <p>Chất khí chiếm toàn bộ thể tích bình chứa, khối lượng riêng nhỏ, khi áp suất tăng thì thể tích giảm đáng kể (dễ nén).</p>
+        </div>
+    </div>
+
+    <!-- Câu 6 -->
+    <div class="question-card" data-answer="A">
+        <div class="q-header">Câu 6.</div>
+        <div class="q-text">Tính chất nào sau đây <strong>không</strong> phải là tính chất của chất ở thể khí?</div>
+        <div class="options-grid">
+            <div class="option-item" onclick="checkMCQ(this, 'A')"><strong>A.</strong> Có hình dạng và thể tích riêng.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'B')"><strong>B.</strong> Có các phân tử chuyển động hoàn toàn hỗn độn.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'C')"><strong>C.</strong> Có thể nén được dễ dàng.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'D')"><strong>D.</strong> Có lực tương tác phân tử nhỏ hơn lực tương tác phân tử ở thể rắn và thể lỏng.</div>
+        </div>
+        <button class="toggle-sol-btn" onclick="toggleSolution(this)">Xem lời giải ▼</button>
+        <div class="solution-box">
+            <span class="ans-badge">Đáp án: A</span>
+            <p>Chất khí không có hình dạng và thể tích riêng mà luôn có hình dạng và thể tích của bình chứa nó.</p>
+        </div>
+    </div>
+
+    <!-- Câu 7 -->
+    <div class="question-card" data-answer="C">
+        <div class="q-header">Câu 7.</div>
+        <div class="q-text">Chất khí dễ nén là vì</div>
+        <div class="options-grid">
+            <div class="option-item" onclick="checkMCQ(this, 'A')"><strong>A.</strong> các phân tử khí chuyển động hỗn loạn không ngừng.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'B')"><strong>B.</strong> lực hút giữa các phân tử rất yếu.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'C')"><strong>C.</strong> các phân tử ở cách xa nhau.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'D')"><strong>D.</strong> các phân tử bay tự do về mọi phía.</div>
+        </div>
+        <button class="toggle-sol-btn" onclick="toggleSolution(this)">Xem lời giải ▼</button>
+        <div class="solution-box">
+            <span class="ans-badge">Đáp án: C</span>
+            <p>Khoảng cách trung bình giữa các phân tử khí rất lớn so với kích thước của chúng nên dễ ép chúng lại gần nhau hơn.</p>
+        </div>
+    </div>
+
+    <!-- Câu 8 -->
+    <div class="question-card" data-answer="B">
+        <div class="q-header">Câu 8.</div>
+        <div class="q-text">Để đưa thuốc từ lọ vào trong xilanh của ống tiêm, ban đầu nhân viên y tế đẩy pit-tông sát đầu trên của xilanh, sau đó đưa đầu kim tiêm vào trong lọ thuốc. Khi kéo pit-tông ra, thuốc sẽ vào trong xilanh. Nhận xét nào sau đây là đúng về lượng khí bên trong xilanh khi kéo pit-tông (coi nhiệt độ không đổi)?</div>
+        <div class="options-grid">
+            <div class="option-item" onclick="checkMCQ(this, 'A')"><strong>A.</strong> Thể tích khí trong xilanh giảm đồng thời áp suất khí giảm.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'B')"><strong>B.</strong> Thể tích khí trong xilanh tăng đồng thời áp suất khí giảm.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'C')"><strong>C.</strong> Thể tích khí trong xilanh tăng đồng thời áp suất khí tăng.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'D')"><strong>D.</strong> Thể tích khí trong xilanh và áp suất khí đồng thời không thay đổi.</div>
+        </div>
+        <button class="toggle-sol-btn" onclick="toggleSolution(this)">Xem lời giải ▼</button>
+        <div class="solution-box">
+            <span class="ans-badge">Đáp án: B</span>
+            <p>Khi kéo pit-tông, thể tích khoang khí bên trong xilanh tăng lên; theo định luật Boyle ($pV = \text{const}$), áp suất khí giảm xuống nhỏ hơn áp suất khí quyển bên ngoài nên đẩy thuốc vào xilanh.</p>
+        </div>
+    </div>
+
+    <!-- Câu 9 -->
+    <div class="question-card" data-answer="A">
+        <div class="q-header">Câu 9.</div>
+        <div class="q-text">Phương trình nào sau đây <strong>không</strong> phải là phương trình của định luật Boyle?</div>
+        <div class="options-grid">
+            <div class="option-item" onclick="checkMCQ(this, 'A')"><strong>A.</strong> $\dfrac{p_1}{V_1} = \dfrac{p_2}{V_2}$</div>
+            <div class="option-item" onclick="checkMCQ(this, 'B')"><strong>B.</strong> $pV = \text{const}$</div>
+            <div class="option-item" onclick="checkMCQ(this, 'C')"><strong>C.</strong> $p_1V_1 = p_2V_2$</div>
+            <div class="option-item" onclick="checkMCQ(this, 'D')"><strong>D.</strong> $\dfrac{p_1}{p_2} = \dfrac{V_2}{V_1}$</div>
+        </div>
+        <button class="toggle-sol-btn" onclick="toggleSolution(this)">Xem lời giải ▼</button>
+        <div class="solution-box">
+            <span class="ans-badge">Đáp án: A</span>
+            <p>Định luật Boyle phát biểu áp suất tỉ lệ nghịch với thể tích ($p_1V_1 = p_2V_2 \Leftrightarrow \frac{p_1}{p_2} = \frac{V_2}{V_1}$), không phải tỉ lệ thuận $\frac{p_1}{V_1} = \frac{p_2}{V_2}$.</p>
+        </div>
+    </div>
+
+    <!-- Câu 10 -->
+    <div class="question-card" data-answer="C">
+        <div class="q-header">Câu 10.</div>
+        <div class="q-text">Trong hệ tọa độ $(V, T)$, đường đẳng nhiệt của một khối khí xác định là</div>
+        <div class="options-grid">
+            <div class="option-item" onclick="checkMCQ(this, 'A')"><strong>A.</strong> đường thẳng có phương đi qua gốc tọa độ $O$.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'B')"><strong>B.</strong> đường thẳng vuông góc với trục $V$.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'C')"><strong>C.</strong> đường thẳng vuông góc với trục $T$.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'D')"><strong>D.</strong> đường hypebol.</div>
+        </div>
+        <button class="toggle-sol-btn" onclick="toggleSolution(this)">Xem lời giải ▼</button>
+        <div class="solution-box">
+            <span class="ans-badge">Đáp án: C</span>
+            <p>Quá trình đẳng nhiệt có nhiệt độ $T = \text{hằng số}$, nên trên hệ tọa độ $(V, T)$ đường biểu diễn là đường thẳng vuông góc với trục $OT$.</p>
+        </div>
+    </div>
+
+    <!-- Câu 11 (Có đồ thị SVG) -->
+    <div class="question-card" data-answer="C">
+        <div class="q-header">Câu 11.</div>
+        <div class="q-text">Đồ thị nào sau đây biểu diễn đúng định luật Boyle (quá trình đẳng nhiệt) trong hệ tọa độ $(V, T)$?</div>
+        <div class="graphs-row">
+            <!-- Đồ thị A -->
+            <div class="graph-box">
+                <svg viewBox="0 0 160 130">
+                    <defs><marker id="arr1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1e293b"/></marker></defs>
+                    <line x1="25" y1="105" x2="25" y2="15" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr1)"/>
+                    <line x1="25" y1="105" x2="145" y2="105" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr1)"/>
+                    <text x="12" y="120" font-size="13" font-weight="bold">0</text>
+                    <text x="32" y="20" font-size="13" font-weight="bold">V</text>
+                    <text x="142" y="122" font-size="13" font-weight="bold">T</text>
+                    <path d="M 38 25 Q 48 88 130 96" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+                </svg>
+                <div class="graph-label">A.</div>
+            </div>
+            <!-- Đồ thị B -->
+            <div class="graph-box">
+                <svg viewBox="0 0 160 130">
+                    <line x1="25" y1="105" x2="25" y2="15" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr1)"/>
+                    <line x1="25" y1="105" x2="145" y2="105" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr1)"/>
+                    <text x="12" y="120" font-size="13" font-weight="bold">0</text>
+                    <text x="32" y="20" font-size="13" font-weight="bold">V</text>
+                    <text x="142" y="122" font-size="13" font-weight="bold">T</text>
+                    <line x1="25" y1="105" x2="125" y2="25" stroke="#2563eb" stroke-width="2.2"/>
+                </svg>
+                <div class="graph-label">B.</div>
+            </div>
+            <!-- Đồ thị C -->
+            <div class="graph-box">
+                <svg viewBox="0 0 160 130">
+                    <line x1="25" y1="105" x2="25" y2="15" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr1)"/>
+                    <line x1="25" y1="105" x2="145" y2="105" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr1)"/>
+                    <text x="12" y="120" font-size="13" font-weight="bold">0</text>
+                    <text x="32" y="20" font-size="13" font-weight="bold">V</text>
+                    <text x="142" y="122" font-size="13" font-weight="bold">T</text>
+                    <line x1="78" y1="105" x2="78" y2="28" stroke="#2563eb" stroke-width="2.4"/>
+                </svg>
+                <div class="graph-label">C.</div>
+            </div>
+            <!-- Đồ thị D -->
+            <div class="graph-box">
+                <svg viewBox="0 0 160 130">
+                    <line x1="25" y1="105" x2="25" y2="15" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr1)"/>
+                    <line x1="25" y1="105" x2="145" y2="105" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr1)"/>
+                    <text x="12" y="120" font-size="13" font-weight="bold">0</text>
+                    <text x="32" y="20" font-size="13" font-weight="bold">V</text>
+                    <text x="142" y="122" font-size="13" font-weight="bold">T</text>
+                    <line x1="25" y1="60" x2="128" y2="60" stroke="#2563eb" stroke-width="2.2"/>
+                </svg>
+                <div class="graph-label">D.</div>
+            </div>
+        </div>
+        <div class="options-grid">
+            <div class="option-item" onclick="checkMCQ(this, 'A')"><strong>A.</strong> Đồ thị A.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'B')"><strong>B.</strong> Đồ thị B.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'C')"><strong>C.</strong> Đồ thị C.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'D')"><strong>D.</strong> Đồ thị D.</div>
+        </div>
+        <button class="toggle-sol-btn" onclick="toggleSolution(this)">Xem lời giải ▼</button>
+        <div class="solution-box">
+            <span class="ans-badge">Đáp án: C</span>
+            <p>Định luật Boyle áp dụng cho quá trình đẳng nhiệt ($T = \text{const}$). Trên hệ tọa độ $(V, T)$, đường đẳng nhiệt là đường thẳng đứng vuông góc với trục hoành $OT$.</p>
+        </div>
+    </div>
+
+    <!-- Câu 12 -->
+    <div class="question-card" data-answer="C">
+        <div class="q-header">Câu 12.</div>
+        <div class="q-text">Trong quá trình đẳng áp của một lượng khí nhất định thì</div>
+        <div class="options-grid">
+            <div class="option-item" onclick="checkMCQ(this, 'A')"><strong>A.</strong> thể tích tỉ lệ nghịch với nhiệt độ tuyệt đối.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'B')"><strong>B.</strong> thể tích tỉ lệ nghịch với áp suất.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'C')"><strong>C.</strong> thể tích tỉ lệ thuận với nhiệt độ tuyệt đối.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'D')"><strong>D.</strong> thể tích tỉ lệ thuận với áp suất.</div>
+        </div>
+        <button class="toggle-sol-btn" onclick="toggleSolution(this)">Xem lời giải ▼</button>
+        <div class="solution-box">
+            <span class="ans-badge">Đáp án: C</span>
+            <p>Theo định luật Charles: Trong quá trình đẳng áp của một lượng khí nhất định, thể tích tỉ lệ thuận với nhiệt độ tuyệt đối ($V \sim T$).</p>
+        </div>
+    </div>
+
+    <!-- Câu 13 -->
+    <div class="question-card" data-answer="C">
+        <div class="q-header">Câu 13.</div>
+        <div class="q-text">Cho một lượng khí lí tưởng dãn nở đẳng áp thì</div>
+        <div class="options-grid">
+            <div class="option-item" onclick="checkMCQ(this, 'A')"><strong>A.</strong> nhiệt độ của khí giảm.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'B')"><strong>B.</strong> nhiệt độ của khí không đổi.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'C')"><strong>C.</strong> thể tích của khí tăng, tỉ lệ thuận với nhiệt độ tuyệt đối.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'D')"><strong>D.</strong> thể tích của khí tăng, tỉ lệ thuận với nhiệt độ Celsius.</div>
+        </div>
+        <button class="toggle-sol-btn" onclick="toggleSolution(this)">Xem lời giải ▼</button>
+        <div class="solution-box">
+            <span class="ans-badge">Đáp án: C</span>
+            <p>Khi dãn nở đẳng áp ($p = \text{const}$), thể tích $V$ tăng tỉ lệ thuận với nhiệt độ tuyệt đối $T$ (tính theo Kelvin).</p>
+        </div>
+    </div>
+
+    <!-- Câu 14 -->
+    <div class="question-card" data-answer="D">
+        <div class="q-header">Câu 14.</div>
+        <div class="q-text">Công thức $\dfrac{V}{T} = \text{hằng số}$ áp dụng cho quá trình biến đổi trạng thái nào của một khối khí xác định?</div>
+        <div class="options-grid">
+            <div class="option-item" onclick="checkMCQ(this, 'A')"><strong>A.</strong> Quá trình bất kì.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'B')"><strong>B.</strong> Quá trình đẳng nhiệt.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'C')"><strong>C.</strong> Quá trình đẳng tích.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'D')"><strong>D.</strong> Quá trình đẳng áp.</div>
+        </div>
+        <button class="toggle-sol-btn" onclick="toggleSolution(this)">Xem lời giải ▼</button>
+        <div class="solution-box">
+            <span class="ans-badge">Đáp án: D</span>
+            <p>Biểu thức $\frac{V}{T} = \text{hằng số}$ là hệ thức của định luật Charles cho quá trình đẳng áp.</p>
+        </div>
+    </div>
+
+    <!-- Câu 15 (Có đồ thị SVG) -->
+    <div class="question-card" data-answer="B">
+        <div class="q-header">Câu 15.</div>
+        <div class="q-text">Đồ thị nào sau đây <strong>không</strong> phù hợp với quá trình đẳng áp của một lượng khí xác định?</div>
+        <div class="graphs-row">
+            <!-- (a) V-T qua O -->
+            <div class="graph-box">
+                <svg viewBox="0 0 160 130">
+                    <line x1="25" y1="105" x2="25" y2="15" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr1)"/>
+                    <line x1="25" y1="105" x2="145" y2="105" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr1)"/>
+                    <text x="12" y="120" font-size="13" font-weight="bold">0</text>
+                    <text x="32" y="20" font-size="13" font-weight="bold">V</text>
+                    <text x="142" y="122" font-size="13" font-weight="bold">T</text>
+                    <line x1="25" y1="105" x2="55" y2="81" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,3"/>
+                    <line x1="55" y1="81" x2="125" y2="25" stroke="#2563eb" stroke-width="2.2"/>
+                </svg>
+                <div class="graph-label">(a)</div>
+            </div>
+            <!-- (b) p-V xiên góc -->
+            <div class="graph-box">
+                <svg viewBox="0 0 160 130">
+                    <line x1="25" y1="105" x2="25" y2="15" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr1)"/>
+                    <line x1="25" y1="105" x2="145" y2="105" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr1)"/>
+                    <text x="12" y="120" font-size="13" font-weight="bold">0</text>
+                    <text x="32" y="20" font-size="13" font-weight="bold">p</text>
+                    <text x="142" y="122" font-size="13" font-weight="bold">V</text>
+                    <line x1="25" y1="105" x2="125" y2="25" stroke="#dc2626" stroke-width="2.2"/>
+                </svg>
+                <div class="graph-label">(b)</div>
+            </div>
+            <!-- (c) p-T nằm ngang -->
+            <div class="graph-box">
+                <svg viewBox="0 0 160 130">
+                    <line x1="25" y1="105" x2="25" y2="15" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr1)"/>
+                    <line x1="25" y1="105" x2="145" y2="105" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr1)"/>
+                    <text x="12" y="120" font-size="13" font-weight="bold">0</text>
+                    <text x="32" y="20" font-size="13" font-weight="bold">p</text>
+                    <text x="142" y="122" font-size="13" font-weight="bold">T</text>
+                    <line x1="45" y1="60" x2="125" y2="60" stroke="#2563eb" stroke-width="2.2"/>
+                </svg>
+                <div class="graph-label">(c)</div>
+            </div>
+            <!-- (d) p-V nằm ngang -->
+            <div class="graph-box">
+                <svg viewBox="0 0 160 130">
+                    <line x1="25" y1="105" x2="25" y2="15" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr1)"/>
+                    <line x1="25" y1="105" x2="145" y2="105" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr1)"/>
+                    <text x="12" y="120" font-size="13" font-weight="bold">0</text>
+                    <text x="32" y="20" font-size="13" font-weight="bold">p</text>
+                    <text x="142" y="122" font-size="13" font-weight="bold">V</text>
+                    <line x1="45" y1="60" x2="125" y2="60" stroke="#2563eb" stroke-width="2.2"/>
+                </svg>
+                <div class="graph-label">(d)</div>
+            </div>
+        </div>
+        <div class="options-grid">
+            <div class="option-item" onclick="checkMCQ(this, 'A')"><strong>A.</strong> (a).</div>
+            <div class="option-item" onclick="checkMCQ(this, 'B')"><strong>B.</strong> (b).</div>
+            <div class="option-item" onclick="checkMCQ(this, 'C')"><strong>C.</strong> (c).</div>
+            <div class="option-item" onclick="checkMCQ(this, 'D')"><strong>D.</strong> (d).</div>
+        </div>
+        <button class="toggle-sol-btn" onclick="toggleSolution(this)">Xem lời giải ▼</button>
+        <div class="solution-box">
+            <span class="ans-badge">Đáp án: B</span>
+            <p>Trong quá trình đẳng áp ($p = \text{const}$), áp suất không đổi nên đồ thị trên hệ $(p, V)$ phải là đường thẳng nằm ngang vuông góc với trục $Op$ (như hình d), không thể là đường xiên góc qua gốc tọa độ như hình (b).</p>
+        </div>
+    </div>
+
+    <!-- Câu 16 -->
+    <div class="question-card" data-answer="B">
+        <div class="q-header">Câu 16.</div>
+        <div class="q-text">Trong hệ tọa độ $(p, T)$, đường nào sau đây là đường đẳng tích?</div>
+        <div class="options-grid">
+            <div class="option-item" onclick="checkMCQ(this, 'A')"><strong>A.</strong> Đường hypebol.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'B')"><strong>B.</strong> Đường thẳng có đường kéo dài đi qua gốc tọa độ.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'C')"><strong>C.</strong> Đường thẳng không đi qua gốc tọa độ.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'D')"><strong>D.</strong> Đường thẳng cắt trục $p$.</div>
+        </div>
+        <button class="toggle-sol-btn" onclick="toggleSolution(this)">Xem lời giải ▼</button>
+        <div class="solution-box">
+            <span class="ans-badge">Đáp án: B</span>
+            <p>Trong quá trình đẳng tích ($V = \text{const}$), áp suất tỉ lệ thuận với nhiệt độ tuyệt đối ($p \sim T$) nên đường đẳng tích trong hệ $(p, T)$ là đường thẳng có đường kéo dài đi qua gốc tọa độ $O$.</p>
+        </div>
+    </div>
+
+    <!-- Câu 17 -->
+    <div class="question-card" data-answer="B">
+        <div class="q-header">Câu 17.</div>
+        <div class="q-text">Quá trình nào sau đây có thể xem là quá trình đẳng tích?</div>
+        <div class="options-grid">
+            <div class="option-item" onclick="checkMCQ(this, 'A')"><strong>A.</strong> Đun nóng khí trong một bình hở.</div>
+            <div class="option-item" onclick="checkMCQ(this, 'B')"><strong>B.</strong> Đun nóng khí trong một bình đậy kín (bỏ qua sự nở vì nhiệt của bình).</div>
+            <div class="option-item" onclick="checkMCQ(this, 'C')"><strong>C.</strong> Không khí trong quả bóng bị phơi nắng, nóng lên làm bong bóng căng ra (to hơn).</div>
+            <div class="option-item" onclick="checkMCQ(this, 'D')"><strong>D.</strong> Đun nóng khí trong một xilanh, khí nở đẩy pit-tông di chuyển lên trên.</div>
+        </div>
+        <button class="toggle-sol-btn" onclick="toggleSolution(this)">Xem lời giải ▼</button>
+        <div class="solution-box">
+            <span class="ans-badge">Đáp án: B</span>
+            <p>Khi đun nóng khí trong bình đậy kín, thể tích của khối khí bằng thể tích lòng bình nên không thay đổi ($V = \text{const}$).</p>
+        </div>
+    </div>
+
+    <!-- Câu 18 -->
+    <div class="question-card" data-answer="A">
+        <div class="q-header">Câu 18.</div>
+        <div class="q-text">Biểu thức nào dưới đây là phương trình trạng thái của khí lí tưởng?</div>
+        <div class="options-grid">
+            <div class="option-item" onclick="checkMCQ(this, 'A')"><strong>A.</strong> $\dfrac{p_1V_1}{T_1} = \dfrac{p_2V_2}{T_2}$</div>
+            <div class="option-item" onclick="checkMCQ(this, 'B')"><strong>B.</strong> $\dfrac{p_1}{V_2} = \dfrac{p_2}{V_1}$</div>
+            <div class="option-item" onclick="checkMCQ(this, 'C')"><strong>C.</strong> $\dfrac{p_1}{T_1} = \dfrac{p_2}{T_2}$</div>
+            <div class="option-item" onclick="checkMCQ(this, 'D')"><strong>D.</strong> $p_1V_1 = p_2V_2$</div>
+        </div>
+        <button class="toggle-sol-btn" onclick="toggleSolution(this)">Xem lời giải ▼</button>
+        <div class="solution-box">
+            <span class="ans-badge">Đáp án: A</span>
+            <p>Phương trình trạng thái của khí lí tưởng (Clapeyron - Mendeleev) cho một lượng khí xác định: $\frac{pV}{T} = \text{hằng số} \Leftrightarrow \frac{p_1V_1}{T_1} = \frac{p_2V_2}{T_2}$.</p>
+        </div>
+    </div>
+
+
+    <!-- ==================== PHẦN II ==================== -->
+    <div class="section-title">
+        <span>PHẦN II. Câu trắc nghiệm đúng sai</span>
+        <span class="section-desc">3 câu • Chọn Đúng hoặc Sai cho mỗi ý a, b, c, d</span>
+    </div>
+
+    <!-- Phần II - Câu 1 -->
+    <div class="question-card">
+        <div class="q-header">Câu 1.</div>
+        <div class="q-text">Hai nhiệt kế y tế có chứa một lượng thủy ngân như nhau, nhưng ống thủy tinh của hai nhiệt kế này có tiết diện khác nhau (một ống tiết diện lớn, một ống tiết diện bé). Ban đầu hai nhiệt kế đều chỉ cùng nhiệt độ $25^\circ\text{C}$.</div>
+        <ul class="tf-list">
+            <li class="tf-item" data-tf="false">
+                <span><strong>a)</strong> Khi đặt cả hai nhiệt kế này vào bát nước có nhiệt độ $37^\circ\text{C}$ thì mực thủy ngân trong hai ống dâng cao như nhau.</span>
+                <div class="tf-controls">
+                    <button class="tf-btn" onclick="checkTF(this, true)">Đúng</button>
+                    <button class="tf-btn" onclick="checkTF(this, false)">Sai</button>
+                </div>
+            </li>
+            <li class="tf-item" data-tf="false">
+                <span><strong>b)</strong> Khi đặt cả hai nhiệt kế này vào bát nước có nhiệt độ $37^\circ\text{C}$ thì mực thủy ngân trong nhiệt kế có tiết diện lớn dâng cao hơn nhiệt kế có tiết diện bé.</span>
+                <div class="tf-controls">
+                    <button class="tf-btn" onclick="checkTF(this, true)">Đúng</button>
+                    <button class="tf-btn" onclick="checkTF(this, false)">Sai</button>
+                </div>
+            </li>
+            <li class="tf-item" data-tf="true">
+                <span><strong>c)</strong> Khi đặt cả hai nhiệt kế này vào bát nước có nhiệt độ $37^\circ\text{C}$ thì mực thủy ngân trong nhiệt kế có tiết diện bé dâng cao hơn nhiệt kế có tiết diện lớn.</span>
+                <div class="tf-controls">
+                    <button class="tf-btn" onclick="checkTF(this, true)">Đúng</button>
+                    <button class="tf-btn" onclick="checkTF(this, false)">Sai</button>
+                </div>
+            </li>
+            <li class="tf-item" data-tf="true">
+                <span><strong>d)</strong> Nếu đặt cả hai nhiệt kế vào cùng một bát nước có nhiệt độ $35^\circ\text{C}$ thì số chỉ nhiệt độ trên vạch chia của hai nhiệt kế giống nhau.</span>
+                <div class="tf-controls">
+                    <button class="tf-btn" onclick="checkTF(this, true)">Đúng</button>
+                    <button class="tf-btn" onclick="checkTF(this, false)">Sai</button>
+                </div>
+            </li>
+        </ul>
+        <button class="toggle-sol-btn" onclick="toggleSolution(this)">Xem lời giải ▼</button>
+        <div class="solution-box">
+            <span class="ans-badge">Đáp án: a) Sai – b) Sai – c) Đúng – d) Đúng</span>
+            <p>• Vì lượng thủy ngân như nhau và cùng tăng từ $25^\circ\text{C}$ lên $37^\circ\text{C}$ nên thể tích thủy ngân nở thêm $\Delta V$ như nhau. Chiều cao cột thủy ngân dâng lên là $\Delta h = \dfrac{\Delta V}{S}$, do đó ống có tiết diện $S$ bé hơn thì cột thủy ngân dâng cao hơn ($\Rightarrow$ <strong>a Sai, b Sai, c Đúng</strong>).</p>
+            <p>• Mỗi nhiệt kế được chia vạch chuẩn theo đúng tiết diện ống của nó nên khi ở cùng nhiệt độ $35^\circ\text{C}$, số chỉ nhiệt độ trên hai nhiệt kế đều là $35^\circ\text{C}$ ($\Rightarrow$ <strong>d Đúng</strong>).</p>
+        </div>
+    </div>
+
+    <!-- Phần II - Câu 2 (Có đồ thị SVG từ hình 1) -->
+    <div class="question-card">
+        <div class="q-header">Câu 2.</div>
+        <div class="q-text">Một khối khí lí tưởng thực hiện quá trình biến đổi được biểu diễn trên đồ thị hình bên. Biết áp suất của khối khí ở cuối quá trình là $1,2\text{ atm}$.</div>
+        <div class="single-graph">
+            <svg viewBox="0 0 240 190">
+                <defs>
+                    <marker id="arr2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1e293b"/></marker>
+                    <marker id="arrBlue" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2563eb"/></marker>
+                </defs>
+                <!-- Trục tọa độ -->
+                <line x1="45" y1="160" x2="45" y2="18" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr2)"/>
+                <line x1="45" y1="160" x2="220" y2="160" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr2)"/>
+                <text x="30" y="174" font-size="13" font-weight="bold">O</text>
+                <text x="53" y="22" font-size="13" font-weight="bold">V (lít)</text>
+                <text x="195" y="177" font-size="13" font-weight="bold">T (K)</text>
+
+                <!-- Đường gióng nét đứt -->
+                <line x1="45" y1="120" x2="135" y2="120" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3"/>
+                <line x1="45" y1="50" x2="135" y2="50" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3"/>
+                <line x1="135" y1="160" x2="135" y2="120" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3"/>
+
+                <!-- Nhãn giá trị V -->
+                <text x="18" y="124" font-size="13" font-weight="bold">2,4</text>
+                <text x="18" y="54" font-size="13" font-weight="bold">7,2</text>
+
+                <!-- Đoạn quá trình (1) -> (2) -->
+                <line x1="135" y1="120" x2="135" y2="53" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arrBlue)"/>
+                <circle cx="135" cy="120" r="3.5" fill="#2563eb"/>
+                <circle cx="135" cy="50" r="3.5" fill="#2563eb"/>
+                <text x="144" y="124" font-size="13" font-weight="bold" fill="#1e3a8a">(1)</text>
+                <text x="144" y="54" font-size="13" font-weight="bold" fill="#1e3a8a">(2)</text>
+            </svg>
+        </div>
+        <ul class="tf-list">
+            <li class="tf-item" data-tf="true">
+                <span><strong>a)</strong> Quá trình biến đổi từ trạng thái (1) đến trạng thái (2) là quá trình đẳng nhiệt.</span>
+                <div class="tf-controls">
+                    <button class="tf-btn" onclick="checkTF(this, true)">Đúng</button>
+                    <button class="tf-btn" onclick="checkTF(this, false)">Sai</button>
+                </div>
+            </li>
+            <li class="tf-item" data-tf="true">
+                <span><strong>b)</strong> Thể tích và áp suất của khối khí biến đổi tuân theo định luật Boyle.</span>
+                <div class="tf-controls">
+                    <button class="tf-btn" onclick="checkTF(this, true)">Đúng</button>
+                    <button class="tf-btn" onclick="checkTF(this, false)">Sai</button>
+                </div>
+            </li>
+            <li class="tf-item" data-tf="false">
+                <span><strong>c)</strong> Áp suất của khối khí ở trạng thái (1) là $2,6\text{ atm}$.</span>
+                <div class="tf-controls">
+                    <button class="tf-btn" onclick="checkTF(this, true)">Đúng</button>
+                    <button class="tf-btn" onclick="checkTF(this, false)">Sai</button>
+                </div>
+            </li>
+            <li class="tf-item" data-tf="false">
+                <span><strong>d)</strong> Đường đẳng nhiệt biểu diễn trong hệ tọa độ $(p, V)$ có dạng là một nhánh parabol.</span>
+                <div class="tf-controls">
+                    <button class="tf-btn" onclick="checkTF(this, true)">Đúng</button>
+                    <button class="tf-btn" onclick="checkTF(this, false)">Sai</button>
+                </div>
+            </li>
+        </ul>
+        <button class="toggle-sol-btn" onclick="toggleSolution(this)">Xem lời giải ▼</button>
+        <div class="solution-box">
+            <span class="ans-badge">Đáp án: a) Đúng – b) Đúng – c) Sai – d) Sai</span>
+            <p>• <strong>a) Đúng:</strong> Đoạn (1) $\rightarrow$ (2) vuông góc với trục $OT$ nên nhiệt độ $T$ không đổi $\Rightarrow$ quá trình đẳng nhiệt.</p>
+            <p>• <strong>b) Đúng:</strong> Quá trình đẳng nhiệt của một lượng khí xác định tuân theo định luật Boyle.</p>
+            <p>• <strong>c) Sai:</strong> Áp dụng định luật Boyle: $p_1V_1 = p_2V_2 \Rightarrow p_1 \cdot 2,4 = 1,2 \cdot 7,2 \Rightarrow p_1 = 3,6\text{ atm}$ (không phải $2,6\text{ atm}$).</p>
+            <p>• <strong>d) Sai:</strong> Trong hệ tọa độ $(p, V)$, đường đẳng nhiệt là một nhánh của đường <strong>hypebol</strong>, không phải parabol.</p>
+        </div>
+    </div>
+
+    <!-- Phần II - Câu 3 (Có đồ thị SVG minh họa V-T đẳng tích) -->
+    <div class="question-card">
+        <div class="q-header">Câu 3.</div>
+        <div class="q-text">Một khối khí xác định biến đổi từ trạng thái (1) sang trạng thái (2) được biểu diễn trên hệ tọa độ $(V, T)$ như hình vẽ. Ở trạng thái (1), khi nhiệt độ bằng $17^\circ\text{C}$, khối khí có áp suất bằng $10^5\text{ Pa}$; áp suất của khối khí đó ở trạng thái (2) bằng $1,5 \cdot 10^5\text{ Pa}$.</div>
+        <div class="single-graph">
+            <svg viewBox="0 0 240 175">
+                <line x1="40" y1="145" x2="40" y2="18" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr2)"/>
+                <line x1="40" y1="145" x2="215" y2="145" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr2)"/>
+                <text x="25" y="160" font-size="13" font-weight="bold">O</text>
+                <text x="48" y="22" font-size="13" font-weight="bold">V</text>
+                <text x="200" y="162" font-size="13" font-weight="bold">T</text>
+
+                <!-- Đường đẳng tích V = const -->
+                <line x1="40" y1="75" x2="85" y2="75" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3"/>
+                <line x1="85" y1="145" x2="85" y2="75" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3"/>
+                <line x1="165" y1="145" x2="165" y2="75" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3"/>
+
+                <line x1="85" y1="75" x2="162" y2="75" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arrBlue)"/>
+                <circle cx="85" cy="75" r="3.5" fill="#2563eb"/>
+                <circle cx="165" cy="75" r="3.5" fill="#2563eb"/>
+                <text x="78" y="65" font-size="13" font-weight="bold" fill="#1e3a8a">(1)</text>
+                <text x="158" y="65" font-size="13" font-weight="bold" fill="#1e3a8a">(2)</text>
+                <text x="77" y="160" font-size="12" font-weight="bold">T₁</text>
+                <text x="157" y="160" font-size="12" font-weight="bold">T₂</text>
+            </svg>
+        </div>
+        <ul class="tf-list">
+            <li class="tf-item" data-tf="true">
+                <span><strong>a)</strong> Quá trình biến đổi của khối khí từ trạng thái (1) sang trạng thái (2) là quá trình đẳng tích.</span>
+                <div class="tf-controls">
+                    <button class="tf-btn" onclick="checkTF(this, true)">Đúng</button>
+                    <button class="tf-btn" onclick="checkTF(this, false)">Sai</button>
+                </div>
+            </li>
+            <li class="tf-item" data-tf="false">
+                <span><strong>b)</strong> Nhiệt độ của khối khí ở trạng thái (2) bằng $117^\circ\text{C}$.</span>
+                <div class="tf-controls">
+                    <button class="tf-btn" onclick="checkTF(this, true)">Đúng</button>
+                    <button class="tf-btn" onclick="checkTF(this, false)">Sai</button>
+                </div>
+            </li>
+            <li class="tf-item" data-tf="true">
+                <span><strong>c)</strong> Khối khí có áp suất xấp xỉ bằng $1,2 \cdot 10^5\text{ Pa}$ ở nhiệt độ $75^\circ\text{C}$.</span>
+                <div class="tf-controls">
+                    <button class="tf-btn" onclick="checkTF(this, true)">Đúng</button>
+                    <button class="tf-btn" onclick="checkTF(this, false)">Sai</button>
+                </div>
+            </li>
+            <li class="tf-item" data-tf="true">
+                <span><strong>d)</strong> Khi nhiệt độ của khí trong bình là $107^\circ\text{C}$ thì áp suất của nó xấp xỉ bằng $1,3 \cdot 10^5\text{ Pa}$.</span>
+                <div class="tf-controls">
+                    <button class="tf-btn" onclick="checkTF(this, true)">Đúng</button>
+                    <button class="tf-btn" onclick="checkTF(this, false)">Sai</button>
+                </div>
+            </li>
+        </ul>
+        <button class="toggle-sol-btn" onclick="toggleSolution(this)">Xem lời giải ▼</button>
+        <div class="solution-box">
+            <span class="ans-badge">Đáp án: a) Đúng – b) Sai – c) Đúng – d) Đúng</span>
+            <p>• <strong>a) Đúng:</strong> Đoạn (1) $\rightarrow$ (2) vuông góc với trục $OV$ nên thể tích $V$ không đổi $\Rightarrow$ quá trình đẳng tích.</p>
+            <p>• <strong>b) Sai:</strong> Đổi $T_1 = 17 + 273 = 290\text{ K}$. Áp dụng định luật đẳng tích: $\dfrac{p_1}{T_1} = \dfrac{p_2}{T_2} \Rightarrow \dfrac{10^5}{290} = \dfrac{1,5 \cdot 10^5}{T_2} \Rightarrow T_2 = 435\text{ K} \Rightarrow t_2 = 435 - 273 = 162^\circ\text{C}$.</p>
+            <p>• <strong>c) Đúng:</strong> Ở $t = 75^\circ\text{C} \Rightarrow T = 348\text{ K}$, ta có $p = 10^5 \cdot \dfrac{348}{290} = 1,2 \cdot 10^5\text{ Pa}$.</p>
+            <p>• <strong>d) Đúng:</strong> Ở $t = 107^\circ\text{C} \Rightarrow T = 380\text{ K}$, ta có $p = 10^5 \cdot \dfrac{380}{290} \approx 1,31 \cdot 10^5\text{ Pa} \approx 1,3 \cdot 10^5\text{ Pa}$.</p>
+        </div>
+    </div>
+
+
+    <!-- ==================== PHẦN III ==================== -->
+    <div class="section-title">
+        <span>PHẦN III. Câu trắc nghiệm trả lời ngắn</span>
+        <span class="section-desc">4 câu • Nhập kết quả số để kiểm tra</span>
+    </div>
+
+    <!-- Phần III - Câu 1 -->
+    <div class="question-card" data-short="30">
+        <div class="q-header">Câu 1.</div>
+        <div class="q-text">Một khối khí có thể tích $10\text{ lít}$ ở áp suất $10^5\text{ Pa}$. Khi áp suất giảm còn $\dfrac{1}{3}$ lần áp suất ban đầu (biết nhiệt độ không đổi) thì thể tích của lượng khí là bao nhiêu lít? <em>(Kết quả lấy 0 chữ số sau dấu phẩy thập phân).</em></div>
+        <div class="short-input-group">
+            <input type="text" class="short-input" placeholder="Nhập đáp số...">
+            <button class="btn" onclick="checkShort(this)">Kiểm tra</button>
+            <span class="short-feedback" style="font-weight:700;"></span>
+        </div>
+        <button class="toggle-sol-btn" onclick="toggleSolution(this)">Xem lời giải ▼</button>
+        <div class="solution-box">
+            <span class="ans-badge">Đáp án: 30</span>
+            <p>Quá trình đẳng nhiệt ($T = \text{const}$), áp dụng định luật Boyle:</p>
+            <p>$$p_1V_1 = p_2V_2 \Leftrightarrow p_1 \cdot 10 = \frac{1}{3}p_1 \cdot V_2 \Rightarrow V_2 = 30\text{ (lít)}$$</p>
+        </div>
+    </div>
+
+    <!-- Phần III - Câu 2 -->
+    <div class="question-card" data-short="99,5">
+        <div class="q-header">Câu 2.</div>
+        <div class="q-text">Một xilanh chứa $0,16\text{ dm}^3$ khí nitrogen ở nhiệt độ phòng $25^\circ\text{C}$ và áp suất $1,2\text{ atm}$. Hơ nóng xilanh từ từ sao cho áp suất khí trong xilanh không đổi đến khi thể tích khí trong xilanh là $0,2\text{ dm}^3$ thì nhiệt độ của khí trong xilanh đó bằng bao nhiêu $^\circ\text{C}$? <em>(Kết quả làm tròn đến 1 chữ số sau dấu phẩy thập phân).</em></div>
+        <div class="short-input-group">
+            <input type="text" class="short-input" placeholder="Nhập đáp số...">
+            <button class="btn" onclick="checkShort(this)">Kiểm tra</button>
+            <span class="short-feedback" style="font-weight:700;"></span>
+        </div>
+        <button class="toggle-sol-btn" onclick="toggleSolution(this)">Xem lời giải ▼</button>
+        <div class="solution-box">
+            <span class="ans-badge">Đáp án: 99,5</span>
+            <p>Quá trình đẳng áp ($p = \text{const}$), đổi $T_1 = 25 + 273 = 298\text{ K}$.</p>
+            <p>Áp dụng công thức quá trình đẳng áp: $$\frac{V_1}{T_1} = \frac{V_2}{T_2} \Rightarrow \frac{0,16}{298} = \frac{0,2}{T_2} \Rightarrow T_2 = \frac{0,2 \cdot 298}{0,16} = 372,5\text{ K}$$</p>
+            <p>Đổi sang độ C: $t_2 = 372,5 - 273 = 99,5^\circ\text{C}$.</p>
+        </div>
+    </div>
+
+    <!-- Phần III - Câu 3 -->
+    <div class="question-card" data-short="241,67">
+        <div class="q-header">Câu 3.</div>
+        <div class="q-text">Trong một khu hội chợ, người ta bơm một quả bóng có thể tích $200\text{ lít}$ ở nhiệt độ $27^\circ\text{C}$ trên mặt đất. Sau đó bóng được thả bay lên đến độ cao mà ở đó áp suất khí quyển chỉ còn $0,8$ lần áp suất khí quyển ở mặt đất và có nhiệt độ $17^\circ\text{C}$. Bỏ qua áp suất phụ gây ra bởi vỏ bóng, thể tích của quả bóng ở độ cao đó bằng bao nhiêu lít? <em>(Kết quả làm tròn đến 2 chữ số sau dấu phẩy thập phân).</em></div>
+        <div class="short-input-group">
+            <input type="text" class="short-input" placeholder="Nhập đáp số...">
+            <button class="btn" onclick="checkShort(this)">Kiểm tra</button>
+            <span class="short-feedback" style="font-weight:700;"></span>
+        </div>
+        <button class="toggle-sol-btn" onclick="toggleSolution(this)">Xem lời giải ▼</button>
+        <div class="solution-box">
+            <span class="ans-badge">Đáp án: 241,67</span>
+            <p>Đổi nhiệt độ: $T_1 = 27 + 273 = 300\text{ K}$; $T_2 = 17 + 273 = 290\text{ K}$. Biết $p_2 = 0,8p_1$.</p>
+            <p>Áp dụng phương trình trạng thái khí lí tưởng: $$\frac{p_1V_1}{T_1} = \frac{p_2V_2}{T_2} \Rightarrow \frac{p_1 \cdot 200}{300} = \frac{0,8p_1 \cdot V_2}{290} \Rightarrow V_2 = \frac{200 \cdot 290}{300 \cdot 0,8} \approx 241,67\text{ (lít)}$$</p>
+        </div>
+    </div>
+
+    <!-- Phần III - Câu 4 -->
+    <div class="question-card" data-short="687">
+        <div class="q-header">Câu 4.</div>
+        <div class="q-text">Một xilanh của một động cơ có thể tích $1\text{ dm}^3$ chứa hỗn hợp khí ở nhiệt độ $47^\circ\text{C}$ và áp suất $1\text{ atm}$. Khi động cơ hoạt động, pit-tông nén xuống làm cho thể tích của hỗn hợp khí trong xilanh chỉ còn $0,2\text{ dm}^3$ và áp suất trong xilanh tăng lên tới $15\text{ atm}$. Nhiệt độ của hỗn hợp khí trong xilanh khi động cơ hoạt động bằng bao nhiêu $^\circ\text{C}$? <em>(Kết quả lấy 0 chữ số sau dấu phẩy thập phân).</em></div>
+        <div class="short-input-group">
+            <input type="text" class="short-input" placeholder="Nhập đáp số...">
+            <button class="btn" onclick="checkShort(this)">Kiểm tra</button>
+            <span class="short-feedback" style="font-weight:700;"></span>
+        </div>
+        <button class="toggle-sol-btn" onclick="toggleSolution(this)">Xem lời giải ▼</button>
+        <div class="solution-box">
+            <span class="ans-badge">Đáp án: 687</span>
+            <p>Đổi nhiệt độ: $T_1 = 47 + 273 = 320\text{ K}$.</p>
+            <p>Áp dụng phương trình trạng thái khí lí tưởng: $$\frac{p_1V_1}{T_1} = \frac{p_2V_2}{T_2} \Rightarrow \frac{1 \cdot 1}{320} = \frac{15 \cdot 0,2}{T_2} \Rightarrow T_2 = 320 \cdot 3 = 960\text{ K}$$</p>
+            <p>Đổi sang độ C: $t_2 = 960 - 273 = 687^\circ\text{C}$.</p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Kiểm tra trắc nghiệm nhiều lựa chọn
+    function checkMCQ(el, choice) {
+        const card = el.closest('.question-card');
+        const correct = card.getAttribute('data-answer');
+        const options = card.querySelectorAll('.option-item');
+        
+        options.forEach(opt => opt.classList.remove('selected-correct', 'selected-wrong'));
+
+        if (choice === correct) {
+            el.classList.add('selected-correct');
+        } else {
+            el.classList.add('selected-wrong');
+            options.forEach(opt => {
+                if (opt.textContent.trim().startsWith(correct + '.')) {
+                    opt.classList.add('selected-correct');
+                }
+            });
+        }
+    }
+
+    // Kiểm tra Đúng / Sai
+    function checkTF(btn, userChoice) {
+        const item = btn.closest('.tf-item');
+        const correct = item.getAttribute('data-tf') === 'true';
+        const buttons = item.querySelectorAll('.tf-btn');
+        buttons.forEach(b => b.classList.remove('active-true', 'active-false'));
+
+        if (userChoice === correct) {
+            btn.classList.add('active-true');
+        } else {
+            btn.classList.add('active-false');
+        }
+    }
+
+    // Kiểm tra Trả lời ngắn
+    function checkShort(btn) {
+        const card = btn.closest('.question-card');
+        const expected = card.getAttribute('data-short').replace('.', ',');
+        const inputVal = card.querySelector('.short-input').value.trim().replace('.', ',');
+        const feedback = card.querySelector('.short-feedback');
+
+        if (!inputVal) {
+            feedback.textContent = 'Vui lòng nhập số!';
+            feedback.style.color = '#d97706';
+            return;
+        }
+
+        if (inputVal === expected) {
+            feedback.textContent = '✓ Chính xác!';
+            feedback.style.color = '#059669';
+        } else {
+            feedback.textContent = '✗ Sai rồi (Đáp án: ' + expected + ')';
+            feedback.style.color = '#dc2626';
+        }
+    }
+
+    // Ẩn/hiện lời giải từng câu
+    function toggleSolution(btn) {
+        const box = btn.nextElementSibling;
+        const isVisible = box.classList.toggle('visible');
+        btn.textContent = isVisible ? 'Ẩn lời giải ▲' : 'Xem lời giải ▼';
+    }
+
+    // Ẩn/hiện tất cả lời giải
+    function toggleAllSolutions(show) {
+        document.querySelectorAll('.solution-box').forEach(box => {
+            if (show) box.classList.add('visible');
+            else box.classList.remove('visible');
+        });
+        document.querySelectorAll('.toggle-sol-btn').forEach(btn => {
+            btn.textContent = show ? 'Ẩn lời giải ▲' : 'Xem lời giải ▼';
+        });
+    }
+
+    // Làm lại từ đầu
+    function resetQuiz() {
+        document.querySelectorAll('.option-item').forEach(opt => opt.classList.remove('selected-correct', 'selected-wrong'));
+        document.querySelectorAll('.tf-btn').forEach(btn => btn.classList.remove('active-true', 'active-false'));
+        document.querySelectorAll('.short-input').forEach(inp => inp.value = '');
+        document.querySelectorAll('.short-feedback').forEach(fb => fb.textContent = '');
+        toggleAllSolutions(false);
+    }
+</script>
+
+</body>
+</html>
